@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sistema de Gestión de Inventarios - Colegio Rufino José Cuervo</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">COLEGIO RUFINO JOSÉ CUERVO - GESTIÓN DE INVENTARIO</div>
+  <div id="userPanel" class="user-panel"></div>
+</header>
+
+<div class="container">
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <ul>
+        <li><a href="#" data-view="dashboard" class="active">Dashboard</a></li>
+        <li><a href="#" data-view="inventario">Inventario</a></li>
+        <li><a href="#" data-view="solicitudes">Solicitudes</a></li>
+        <li><a href="#" data-view="usuarios">Usuarios</a></li>
+        <li><a href="#" data-view="reportes">Reportes</a></li>
+        <li><a href="#" data-view="config">Configuración</a></li>
+        <li><a href="#" id="logoutBtn">Cerrar sesión</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main id="main">
+    <!-- Login view -->
+    <section id="view-login" class="view active-view">
+      <h2>Iniciar sesión</h2>
+      <form id="loginForm" class="card">
+        <label>Usuario (email): <input id="loginEmail" type="email" required /></label>
+        <label>Contraseña: <input id="loginPassword" type="password" required /></label>
+        <div class="row">
+          <button type="submit" class="btn primary">Entrar</button>
+          <button type="button" id="seedBtn" class="btn">Sembrar datos de ejemplo</button>
+        </div>
+        <p class="muted">Usuarios de prueba: admin@rufino.com (admin), almacen@rufino.com (almacenista), docente@rufino.com (docente)</p>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="view-dashboard" class="view">
+      <h2>Resumen</h2>
+      <div class="cards">
+        <div class="card" id="cardInventario"><h3>Items en inventario</h3><p id="countItems">0</p></div>
+        <div class="card" id="cardSolicitudes"><h3>Solicitudes</h3><p id="countRequests">0</p></div>
+        <div class="card" id="cardUsuarios"><h3>Usuarios</h3><p id="countUsers">0</p></div>
+      </div>
+    </section>
+
+    <!-- Inventario -->
+    <section id="view-inventario" class="view">
+      <h2>Inventario</h2>
+      <div class="toolbar">
+        <input id="searchItem" placeholder="Buscar por nombre..." />
+        <button id="btnNewItem" class="btn primary">Nuevo item</button>
+        <button id="exportCsv" class="btn">Exportar CSV</button>
+      </div>
+
+      <table id="tableInventory" class="table">
+        <thead><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Cantidad</th><th>Acciones</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Solicitudes -->
+    <section id="view-solicitudes" class="view">
+      <h2>Solicitudes</h2>
+      <div class="toolbar">
+        <button id="btnNewRequest" class="btn primary">Nueva solicitud</button>
+      </div>
+      <table id="tableRequests" class="table">
+        <thead><tr><th>ID</th><th>Solicitante</th><th>Item</th><th>Cantidad</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Usuarios -->
+    <section id="view-usuarios" class="view">
+      <h2>Usuarios</h2>
+      <div class="toolbar">
+        <button id="btnNewUser" class="btn primary">Nuevo usuario</button>
+      </div>
+      <table id="tableUsers" class="table">
+        <thead><tr><th>ID</th><th>Nombre</th><th>Email</th><th>Rol</th><th>Acciones</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Reportes -->
+    <section id="view-reportes" class="view">
+      <h2>Reportes</h2>
+      <p>Genera reportes simples en CSV de inventario y solicitudes.</p>
+      <div class="row"><button id="btnExportInventory" class="btn">Exportar Inventario</button> <button id="btnExportRequests" class="btn">Exportar Solicitudes</button></div>
+    </section>
+
+    <!-- Configuración -->
+    <section id="view-config" class="view">
+      <h2>Configuración</h2>
+      <p>Ajustes simples de la aplicación (solo frontend/localStorage).</p>
+      <div class="card">
+        <label>Nombre de la institución: <input id="schoolName" type="text" /></label>
+        <div><button id="saveConfig" class="btn primary">Guardar</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Modals -->
+<div id="modal" class="modal hidden">
+  <div class="modal-content card">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<footer class="footer">Sistema de Gestión de Inventarios - Colegio Rufino José Cuervo - Versión SPA (sin backend)</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
